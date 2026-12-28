@@ -1,22 +1,22 @@
-/* ナースの働き方比較ガイド｜現役勝ちLP完全TTPスタイルシート（監査済確定版） */
+/* ナースの働き方比較ガイド｜現役勝ちLP6本完全TTPスタイルシート（v2高密度版） */
 :root {
-  --bg-page: #f7f9f8;
+  --bg-page: #f6f4f3;
   --bg-card: #ffffff;
-  --bg-soft-pink: #fff7f8;
-  --bg-soft-mint: #f2faf8;
-  --bg-soft-cream: #fffcf3;
-  --text-main: #253036;
-  --text-sub: #4f5e67;
-  --brand-teal: #167a73;
-  --brand-teal-dark: #0f5f59;
-  --brand-pink: #e45b70;
-  --brand-pink-dark: #c9455a;
-  --brand-orange: #ea7d22;
-  --brand-orange-dark: #cf6914;
-  --marker-yellow: #fff1a6;
-  --border-light: #e3ecea;
-  --border-pink: #f6d5db;
-  --shadow-card: 0 4px 16px rgba(22, 122, 115, 0.07);
+  --bg-soft-pink: #fff4f6;
+  --bg-soft-mint: #effaf7;
+  --bg-soft-cream: #fffbf0;
+  --text-main: #262e33;
+  --text-sub: #525f66;
+  --brand-teal: #15827a;
+  --brand-teal-dark: #0e635d;
+  --brand-pink: #e8556e;
+  --brand-pink-dark: #c93d56;
+  --brand-orange: #ec7c1d;
+  --brand-orange-dark: #c9620d;
+  --marker-yellow: #fff08c;
+  --border-light: #e5e9ea;
+  --border-pink: #f6ced6;
+  --shadow-card: 0 5px 18px rgba(32, 46, 52, 0.08);
   --radius-md: 14px;
   --radius-lg: 18px;
 }
@@ -54,127 +54,235 @@ a {
 }
 
 .site-shell {
-  max-width: 680px;
+  max-width: 640px;
   margin: 0 auto;
   background: var(--bg-card);
-  box-shadow: 0 0 28px rgba(15, 45, 43, 0.06);
+  box-shadow: 0 0 32px rgba(24, 38, 42, 0.08);
 }
 
-/* スリム1行ヘッダー（運営社名なし・控えめPR表記のみ） */
+/* 雑誌・SNS記事風トップバー */
 .site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 18px;
-  background: #ffffff;
-  border-bottom: 1px solid var(--border-light);
+  padding: 10px 16px;
+  background: linear-gradient(90deg, #ff7a92 0%, #f0627c 100%);
+  color: #ffffff;
 }
 
 .site-logo {
   font-size: 16px;
   font-weight: 800;
-  color: var(--brand-teal-dark);
-  letter-spacing: 0.02em;
+  color: #ffffff;
+  letter-spacing: 0.03em;
 }
 
 .pr-badge {
   display: inline-flex;
   align-items: center;
-  padding: 2px 10px;
+  padding: 2px 9px;
   border-radius: 999px;
-  border: 1px solid #cbd7d5;
-  background: #f6f9f8;
-  color: #55666c;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  color: #ffffff;
   font-size: 13px;
   font-weight: 700;
 }
 
-/* FV（スマホ・PCともファーストビュー内にCTAが収まる高さ設計） */
-.hero {
-  background: linear-gradient(180deg, #fff8f9 0%, #ffffff 100%);
-  padding: 14px 18px 20px;
-  border-bottom: 1px solid var(--border-light);
+.article-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: #fff9fa;
+  border-bottom: 1px solid var(--border-pink);
+  font-size: 13px;
+  color: var(--text-sub);
+  font-weight: 700;
 }
 
-.hero-audience {
-  display: inline-block;
-  padding: 4px 12px;
-  margin-bottom: 8px;
+.meta-pill {
+  background: #ffe6eb;
+  color: var(--brand-pink-dark);
+  padding: 2px 9px;
   border-radius: 999px;
-  background: var(--bg-soft-mint);
-  border: 1px solid #bce2dc;
-  color: var(--brand-teal-dark);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* ① 競合5・6・1完全TTP：強いデザインFVバナー */
+.hero {
+  background: linear-gradient(180deg, #fff3f6 0%, #fffaf2 60%, #ffffff 100%);
+  padding: 16px 16px 20px;
+  border-bottom: 2px solid var(--border-pink);
+  text-align: center;
+}
+
+.hero-kicker {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px dashed var(--brand-pink);
+  color: var(--brand-pink-dark);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 800;
+  margin-bottom: 10px;
 }
 
 .hero-title {
   margin: 0 0 8px;
   font-size: 24px;
-  line-height: 1.38;
-  font-weight: 800;
+  line-height: 1.35;
+  font-weight: 900;
   color: var(--text-main);
 }
 
-.hero-title .accent {
-  color: var(--brand-pink-dark);
+.hero-big-num {
+  display: inline-block;
+  margin: 4px 0 6px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  background: var(--marker-yellow);
+  color: #c92241;
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
-.hero-lead {
+.hero-subline {
   margin: 0 0 12px;
   font-size: 16px;
-  line-height: 1.65;
-  color: var(--text-sub);
+  font-weight: 800;
+  color: var(--brand-teal-dark);
 }
 
-.hero-visual {
+/* FV写真＋丸バッジ3連（競合4・5デザイン完全TTP） */
+.hero-banner-wrap {
+  position: relative;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid var(--border-pink);
-  margin-bottom: 12px;
+  border: 2px solid var(--border-pink);
+  margin-bottom: 14px;
+  background: #ffffff;
 }
 
-.hero-visual img {
+.hero-banner-wrap img {
   width: 100%;
-  max-height: 230px;
+  max-height: 245px;
   object-fit: cover;
   object-position: center 18%;
 }
 
-.hero-badges {
+.hero-circles {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  margin-bottom: 14px;
+  padding: 10px 10px 12px;
+  background: linear-gradient(180deg, #fff6f8 0%, #ffffff 100%);
 }
 
-.hero-badge-card {
+.hero-circle {
+  background: #ffffff;
+  border: 2px solid #f4b7c3;
+  border-radius: 14px;
+  padding: 8px 4px;
+  box-shadow: 0 3px 8px rgba(232, 85, 110, 0.1);
+}
+
+.hero-circle-top {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-sub);
+  line-height: 1.25;
+}
+
+.hero-circle-val {
+  display: block;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--brand-pink-dark);
+  line-height: 1.25;
+  margin-top: 2px;
+}
+
+/* ② 冒頭3問タップ自分事化アンケート（競合4・5完全TTP） */
+.survey-section {
+  background: #fff9fb;
+  padding: 20px 16px 24px;
+  border-bottom: 2px solid var(--border-pink);
+}
+
+.survey-head {
+  text-align: center;
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--brand-pink-dark);
+}
+
+.survey-q-block {
   background: #ffffff;
   border: 1.5px solid var(--border-pink);
-  border-radius: 12px;
-  padding: 8px 6px;
-  text-align: center;
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-bottom: 12px;
 }
 
-.hero-badge-label {
-  display: block;
-  font-size: 14px;
+.survey-q-title {
+  margin: 0 0 10px;
+  font-size: 16px;
   font-weight: 800;
-  color: var(--brand-pink-dark);
-  line-height: 1.3;
+  color: var(--text-main);
 }
 
-.hero-badge-sub {
-  display: block;
-  margin-top: 3px;
-  font-size: 13px;
-  color: var(--text-sub);
+.survey-opts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.survey-opt-btn {
+  appearance: none;
+  border: 1.5px solid #f2c2cc;
+  background: #fff5f7;
+  color: var(--text-main);
+  border-radius: 10px;
+  padding: 12px 8px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
   line-height: 1.3;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.survey-opt-btn.is-selected {
+  background: var(--brand-pink);
+  border-color: var(--brand-pink-dark);
+  color: #ffffff;
+}
+
+.survey-result {
+  background: #eefaf7;
+  border: 2px solid #8bd4c8;
+  border-radius: var(--radius-md);
+  padding: 14px;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.survey-result-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--brand-teal-dark);
 }
 
 /* セクション共通 */
 .section {
-  padding: 24px 18px;
+  padding: 24px 16px;
   border-bottom: 1px solid var(--border-light);
 }
 
@@ -192,89 +300,108 @@ a {
 
 .section-heading {
   margin: 0 0 14px;
-  padding-left: 12px;
-  border-left: 5px solid var(--brand-teal);
+  padding: 10px 12px;
+  border-left: 6px solid var(--brand-pink);
+  background: #fff6f8;
+  border-radius: 0 10px 10px 0;
   font-size: 20px;
-  line-height: 1.4;
-  font-weight: 800;
+  line-height: 1.38;
+  font-weight: 900;
   color: var(--text-main);
 }
 
-.section-heading--pink {
-  border-left-color: var(--brand-pink);
+.section-heading--teal {
+  border-left-color: var(--brand-teal);
+  background: #eef8f6;
 }
 
 p {
-  margin: 0 0 12px;
+  margin: 0 0 13px;
 }
 
 p:last-child {
   margin-bottom: 0;
 }
 
+.story-line {
+  font-size: 17px;
+  line-height: 1.75;
+  margin: 0 0 12px;
+}
+
+.story-strong {
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--brand-pink-dark);
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
 .marker {
-  background: linear-gradient(transparent 55%, var(--marker-yellow) 55%);
-  font-weight: 700;
-  padding: 0 2px;
-}
-
-/* この記事でわかること3点 */
-.summary-box {
-  background: #ffffff;
-  border: 2px solid #c5e6e0;
-  border-radius: var(--radius-md);
-  padding: 16px;
-}
-
-.summary-box-title {
-  margin: 0 0 10px;
-  font-size: 18px;
+  background: linear-gradient(transparent 52%, var(--marker-yellow) 52%);
   font-weight: 800;
-  color: var(--brand-teal-dark);
-  text-align: center;
+  padding: 0 3px;
 }
 
-.summary-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.summary-list li {
+/* 顔アバター付きリアル吹き出し（競合1・3・6完全TTP） */
+.speech-row {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 8px 0;
-  border-top: 1px dashed var(--border-light);
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.55;
+  margin: 12px 0;
 }
 
-.summary-list li:first-child {
-  border-top: none;
-  padding-top: 0;
+.speech-row--right {
+  flex-direction: row-reverse;
 }
 
-.summary-num {
-  flex: 0 0 28px;
-  height: 28px;
+.speech-avatar {
+  flex: 0 0 58px;
+  text-align: center;
+}
+
+.speech-avatar img {
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
-  background: var(--brand-teal);
-  color: #ffffff;
-  font-size: 14px;
+  object-fit: cover;
+  border: 2px solid #f0c2cc;
+  background: #ffffff;
+}
+
+.speech-avatar--advisor img {
+  border-color: #93d5ca;
+}
+
+.speech-name {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
   font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 2px;
+  color: var(--text-sub);
+  line-height: 1.2;
+}
+
+.speech-bubble {
+  flex: 1;
+  background: #ffffff;
+  border: 1.5px solid #ecc6cf;
+  border-radius: 14px;
+  padding: 12px 13px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.speech-row--right .speech-bubble {
+  background: #e3f7f3;
+  border-color: #95d7cb;
 }
 
 /* ビジュアル枠＋3列キャプション */
 .visual-frame {
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid var(--border-light);
+  border: 1.5px solid var(--border-light);
   margin: 12px 0 16px;
   background: #ffffff;
 }
@@ -296,10 +423,141 @@ p:last-child {
   line-height: 1.35;
 }
 
+/* ④ スワイプできるモデル求人票カルーセル（競合6 evarb.net完全TTP） */
+.job-carousel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.job-swipe-hint {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--brand-pink-dark);
+}
+
+.job-nav-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.job-nav-btn {
+  appearance: none;
+  border: 1.5px solid #c9deda;
+  background: #ffffff;
+  color: var(--brand-teal-dark);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.job-carousel {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 10px;
+}
+
+.job-ticket {
+  flex: 0 0 88%;
+  scroll-snap-align: start;
+  background: #ffffff;
+  border: 2px solid #f0b9c5;
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.job-ticket-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.job-tag {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #fff0f3;
+  color: var(--brand-pink-dark);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.job-tag--teal {
+  background: #eaf8f5;
+  color: var(--brand-teal-dark);
+}
+
+.job-ticket-title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--text-main);
+  line-height: 1.38;
+}
+
+.job-salary-box {
+  background: #fffbea;
+  border: 1.5px solid #f4da8a;
+  border-radius: 10px;
+  padding: 9px 11px;
+  margin-bottom: 10px;
+}
+
+.job-salary-main {
+  font-size: 20px;
+  font-weight: 900;
+  color: #c92241;
+  display: block;
+  line-height: 1.25;
+}
+
+.job-salary-sub {
+  font-size: 14px;
+  font-weight: 800;
+  color: #7c4d05;
+}
+
+.job-spec-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-sub);
+}
+
+.job-spec-list li {
+  padding: 3px 0;
+  border-bottom: 1px dashed var(--border-light);
+}
+
+.job-spec-list li:last-child {
+  border-bottom: none;
+}
+
+.job-ticket-cta {
+  display: block;
+  text-align: center;
+  padding: 11px 10px;
+  border-radius: 10px;
+  background: var(--brand-pink);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+}
+
 /* ビフォーアフター事例カード */
 .case-grid {
   display: grid;
-  gap: 14px;
+  gap: 12px;
   margin-top: 14px;
 }
 
@@ -307,7 +565,7 @@ p:last-child {
   background: #ffffff;
   border: 1.5px solid var(--border-light);
   border-radius: var(--radius-md);
-  padding: 15px;
+  padding: 14px;
   box-shadow: var(--shadow-card);
 }
 
@@ -318,15 +576,15 @@ p:last-child {
   background: var(--bg-soft-pink);
   color: var(--brand-pink-dark);
   font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 8px;
+  font-weight: 800;
+  margin-bottom: 6px;
 }
 
 .case-title {
   margin: 0 0 10px;
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.45;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.4;
 }
 
 .ba-row {
@@ -360,19 +618,61 @@ p:last-child {
   align-items: center;
   justify-content: center;
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 900;
   color: var(--brand-pink);
 }
 
 .ba-diff {
   margin-top: 10px;
-  padding: 9px 12px;
+  padding: 9px 11px;
   border-radius: 10px;
   background: var(--bg-soft-cream);
   border: 1px solid #f4dfb0;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 800;
   color: #7c4d05;
+}
+
+/* 業界の裏事情ボックス（競合3完全TTP） */
+.warning-box {
+  background: #ffffff;
+  border: 2px solid #f1b6c1;
+  border-radius: var(--radius-md);
+  padding: 15px 14px;
+  margin: 12px 0 16px;
+}
+
+.warning-box-title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--brand-pink-dark);
+}
+
+.warning-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.warning-list li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.warning-list li:last-child {
+  margin-bottom: 0;
+}
+
+.warning-list li::before {
+  content: "✕";
+  position: absolute;
+  left: 0;
+  color: var(--brand-pink-dark);
+  font-weight: 900;
 }
 
 /* ハロワとの比較表 */
@@ -391,9 +691,9 @@ p:last-child {
 .diff-table th,
 .diff-table td {
   border: 1px solid var(--border-light);
-  padding: 10px 7px;
+  padding: 10px 6px;
   text-align: center;
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
 .diff-table thead th {
@@ -419,67 +719,7 @@ p:last-child {
   color: var(--brand-teal-dark);
 }
 
-/* チャット相談イメージ */
-.chat-preview {
-  background: #eef6f4;
-  border-radius: var(--radius-md);
-  padding: 15px 14px;
-  margin: 14px 0;
-  border: 1px solid #cbe4df;
-}
-
-.chat-preview-title {
-  margin: 0 0 10px;
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--brand-teal-dark);
-  text-align: center;
-}
-
-.chat-row {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 10px;
-}
-
-.chat-row:last-child {
-  margin-bottom: 0;
-}
-
-.chat-row--user {
-  align-items: flex-end;
-}
-
-.chat-row--advisor {
-  align-items: flex-start;
-}
-
-.chat-speaker {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text-sub);
-  margin-bottom: 4px;
-}
-
-.chat-bubble {
-  max-width: 90%;
-  padding: 11px 13px;
-  border-radius: 14px;
-  font-size: 15px;
-  line-height: 1.6;
-}
-
-.chat-row--user .chat-bubble {
-  background: #ffffff;
-  border: 1px solid #d5e4e1;
-}
-
-.chat-row--advisor .chat-bubble {
-  background: #dff5f0;
-  border: 1px solid #a7ddd2;
-}
-
-/* 遷移先公式スマホ入力画面プレビューUI（鮮明HTML/CSSモック） */
+/* 遷移先公式スマホ入力画面プレビューUI */
 .phone-mock {
   max-width: 340px;
   margin: 14px auto 16px;
@@ -553,45 +793,6 @@ p:last-child {
   text-align: center;
 }
 
-/* 遷移先安心ステップ */
-.flow-steps {
-  display: grid;
-  gap: 10px;
-  margin: 14px 0 18px;
-}
-
-.flow-step {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  background: #ffffff;
-  border: 1px solid var(--border-light);
-  border-radius: 12px;
-  padding: 12px 14px;
-}
-
-.flow-step-num {
-  flex: 0 0 auto;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--brand-pink);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.flow-step-body {
-  font-size: 15px;
-  line-height: 1.55;
-}
-
-.flow-step-body strong {
-  display: block;
-  font-size: 16px;
-  color: var(--text-main);
-  margin-bottom: 2px;
-}
-
 /* 3社比較タブ */
 .compare-tabs {
   display: grid;
@@ -611,7 +812,6 @@ p:last-child {
   font-weight: 800;
   cursor: pointer;
   line-height: 1.3;
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .compare-tab-btn.is-active {
@@ -660,20 +860,9 @@ p:last-child {
   margin-bottom: 4px;
 }
 
-.rank-1 {
-  background: #fff0c2;
-  color: #8c5500;
-}
-
-.rank-2 {
-  background: #e8f1f5;
-  color: #2f5568;
-}
-
-.rank-3 {
-  background: #fae9e2;
-  color: #824022;
-}
+.rank-1 { background: #fff0c2; color: #8c5500; }
+.rank-2 { background: #e8f1f5; color: #2f5568; }
+.rank-3 { background: #fae9e2; color: #824022; }
 
 .table-label {
   display: inline-block;
@@ -711,7 +900,7 @@ p:last-child {
   background: #ffffff;
   border: 2px solid var(--border-light);
   border-radius: var(--radius-lg);
-  padding: 18px 16px;
+  padding: 18px 15px;
   margin-bottom: 20px;
   box-shadow: var(--shadow-card);
 }
@@ -756,7 +945,7 @@ p:last-child {
 .service-name {
   margin: 0 0 4px;
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 900;
   color: var(--text-main);
 }
 
@@ -842,7 +1031,7 @@ p:last-child {
   margin-bottom: 4px;
 }
 
-/* 特大CTAボタン（押しやすい58px以上・18px以上・1行収まり） */
+/* 特大CTAボタン（18px以上・高さ62px以上・1行収まり） */
 .cta-wrap {
   margin: 14px 0 4px;
   text-align: center;
@@ -953,10 +1142,6 @@ p:last-child {
   font-weight: 700;
 }
 
-.area-chip:hover {
-  background: #dff3ef;
-}
-
 /* コツ箱＆末尾2社併用CTA箱 */
 .tip-card {
   background: #ffffff;
@@ -999,7 +1184,7 @@ p:last-child {
 .final-cta-title {
   margin: 0 0 8px;
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 900;
   color: var(--text-main);
   line-height: 1.4;
 }
@@ -1079,7 +1264,7 @@ p:last-child {
   line-height: 1.6;
 }
 
-/* 追従フッターCTA（自然な静的バー・視認性UP） */
+/* 追従フッターCTA */
 .sticky-cta {
   position: fixed;
   left: 0;
@@ -1099,7 +1284,7 @@ p:last-child {
 }
 
 .sticky-cta-inner {
-  max-width: 650px;
+  max-width: 610px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -1125,7 +1310,7 @@ p:last-child {
   white-space: nowrap;
 }
 
-/* 離脱防止モーダル（1回限り） */
+/* 離脱防止《12月》新着求人モーダル（1回限り） */
 .exit-modal[hidden] {
   display: none;
 }
@@ -1150,12 +1335,12 @@ p:last-child {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 420px;
+  max-width: 400px;
   background: #ffffff;
   border-radius: var(--radius-lg);
-  padding: 24px 18px 20px;
+  padding: 22px 18px 20px;
   text-align: center;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
 }
 
 .exit-modal-close {
@@ -1172,22 +1357,31 @@ p:last-child {
   cursor: pointer;
 }
 
+.exit-modal-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 10px;
+  border: 2px solid #f0b5c0;
+}
+
 .exit-modal-kicker {
   display: inline-block;
   padding: 4px 12px;
   border-radius: 999px;
   background: var(--bg-soft-pink);
   color: var(--brand-pink-dark);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .exit-modal-title {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-size: 20px;
-  font-weight: 800;
-  line-height: 1.45;
+  font-weight: 900;
+  line-height: 1.4;
 }
 
 /* 下層ページ */
@@ -1236,16 +1430,12 @@ p:last-child {
     font-size: 22px;
   }
 
-  .hero-visual img {
-    max-height: 195px;
+  .hero-big-num {
+    font-size: 22px;
   }
 
-  .hero-badges {
-    gap: 6px;
-  }
-
-  .hero-badge-label {
-    font-size: 13px;
+  .hero-banner-wrap img {
+    max-height: 205px;
   }
 
   .ba-row {

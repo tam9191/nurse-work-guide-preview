@@ -1,10 +1,54 @@
 /**
- * ナースの働き方比較ガイド｜UIインタラクション
- * - 現役勝ち記事LPに実在する自然な操作のみ実装（無限ループ演出なし）
- * - PC（mouseleave）＋スマホ（1回限りpopstate）の両方で控えめな離脱防止モーダルに対応
+ * ナースの働き方比較ガイド｜UIインタラクション（v2完全TTP版）
+ * - 冒頭3問タップ自分事化アンケート（競合4・5 TTP）
+ * - スワイプモデル求人票カルーセル操作（競合6 TTP）
+ * - 3社比較タブ切替・FAQ開閉・追従バー・1回限り離脱防止モーダル
  */
 (function () {
   'use strict';
+
+  function initQuickSurvey() {
+    var answers = {};
+    var buttons = document.querySelectorAll('.survey-opt-btn');
+    var resultBox = document.getElementById('surveyResultBox');
+    var resultText = document.getElementById('surveyResultText');
+    if (!buttons.length || !resultBox || !resultText) return;
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var q = btn.getAttribute('data-q');
+        var val = btn.getAttribute('data-val');
+        answers[q] = val;
+
+        document.querySelectorAll('.survey-opt-btn[data-q="' + q + '"]').forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-selected', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        var cond = answers['2'] || '日勤・好条件';
+        var work = answers['3'] || '病院以外の職場';
+        resultText.textContent = '「' + cond + '」×「' + work + '」の非公開求人が探せる定番3社を下でまとめています！';
+        resultBox.hidden = false;
+      });
+    });
+  }
+
+  function initJobCarousel() {
+    var track = document.getElementById('jobCarouselTrack');
+    var prevBtn = document.getElementById('jobPrevBtn');
+    var nextBtn = document.getElementById('jobNextBtn');
+    if (!track) return;
+
+    function scrollByCard(dir) {
+      var card = track.querySelector('.job-ticket');
+      var step = card ? card.getBoundingClientRect().width + 12 : 300;
+      track.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', function () { scrollByCard(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { scrollByCard(1); });
+  }
 
   function initCompareTabs() {
     var tabButtons = document.querySelectorAll('.compare-tab-btn');
@@ -97,14 +141,12 @@
     if (closeBtn) closeBtn.addEventListener('click', closeModal);
     if (backdrop) backdrop.addEventListener('click', closeModal);
 
-    // PC向け：上部離脱意図検知（1回限り）
     document.addEventListener('mouseleave', function (e) {
       if (e.clientY <= 4 && window.scrollY > 400) {
         openModalOnce();
       }
     });
 
-    // スマホ向け：スクロール閲覧後のブラウザバック1回限り検知
     var backArmed = false;
     function armBackOnce() {
       if (backArmed || alreadyShown() || window.scrollY < 450) return;
@@ -125,6 +167,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    initQuickSurvey();
+    initJobCarousel();
     initCompareTabs();
     initFaqAccordions();
     initStickyBar();
