@@ -1,18 +1,69 @@
 /**
- * ナースの働き方比較ガイド｜UIインタラクション（v2完全TTP版）
- * - 冒頭3問タップ自分事化アンケート（競合4・5 TTP）
- * - スワイプモデル求人票カルーセル操作（競合6 TTP）
- * - 3社比較タブ切替・FAQ開閉・追従バー・1回限り離脱防止モーダル
+ * ナースの職場ノート｜本物の3問ステップアンケートLP（v3）
+ * - 3問すべてタップすると自動で結果エリアが開きスムーズスクロール
+ * - 選んだ条件が結果見出しにそのまま反映されて自分事化
+ * - ASP提携後に officialLogoUrl が設定されれば自動で公式ロゴ画像へ差し替え
  */
 (function () {
   'use strict';
 
-  function initQuickSurvey() {
+  function hydrateOfficialLogos() {
+    var cfg = window.NURSE_GUIDE_CONFIG || {};
+    var affiliates = cfg.affiliates || {};
+    document.querySelectorAll('[data-logo-slot]').forEach(function (slot) {
+      var id = slot.getAttribute('data-logo-slot');
+      var aff = affiliates[id];
+      if (aff && aff.officialLogoUrl) {
+        slot.innerHTML =
+          '<img src="' +
+          aff.officialLogoUrl +
+          '" alt="' +
+          aff.name +
+          ' 公式ロゴ" style="max-height:54px;margin:0 auto;">';
+      }
+    });
+  }
+
+  function initSurveyFlow() {
     var answers = {};
     var buttons = document.querySelectorAll('.survey-opt-btn');
-    var resultBox = document.getElementById('surveyResultBox');
-    var resultText = document.getElementById('surveyResultText');
-    if (!buttons.length || !resultBox || !resultText) return;
+    var progressEl = document.getElementById('surveyProgress');
+    var submitBtn = document.getElementById('surveySubmitBtn');
+    var skipBtn = document.getElementById('surveySkipBtn');
+    var resultArea = document.getElementById('resultArea');
+    var resultHeadline = document.getElementById('resultHeadline');
+    var stickyBar = document.getElementById('stickyCtaBar');
+    if (!buttons.length || !resultArea) return;
+
+    function revealResult(shouldScroll) {
+      var cond = answers['2'] || '日勤・好条件';
+      var work = answers['3'] || '病院以外の職場';
+      if (resultHeadline) {
+        resultHeadline.innerHTML =
+          '<span class="marker">「' + cond + '」×「' + work + '」</span>を<br>叶えたいあなたにおすすめの探し方';
+      }
+      var wasHidden = resultArea.hidden;
+      resultArea.hidden = false;
+      if (wasHidden && shouldScroll) {
+        setTimeout(function () {
+          resultArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      }
+      if (stickyBar) {
+        updateSticky();
+      }
+    }
+
+    function updateProgress() {
+      var answeredCount = Object.keys(answers).length;
+      var remain = Math.max(0, 3 - answeredCount);
+      if (progressEl) {
+        progressEl.textContent = remain === 0 ? '3問回答完了！下に結果が開きました' : 'かんたん3問（あと ' + remain + ' 問）';
+      }
+      if (answeredCount === 3) {
+        revealResult(true);
+      }
+    }
 
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -25,13 +76,31 @@
           b.classList.toggle('is-selected', active);
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
-
-        var cond = answers['2'] || '日勤・好条件';
-        var work = answers['3'] || '病院以外の職場';
-        resultText.textContent = '「' + cond + '」×「' + work + '」の非公開求人が探せる定番3社を下でまとめています！';
-        resultBox.hidden = false;
+        updateProgress();
       });
     });
+
+    if (submitBtn) {
+      submitBtn.addEventListener('click', function () {
+        revealResult(true);
+      });
+    }
+
+    if (skipBtn) {
+      skipBtn.addEventListener('click', function () {
+        revealResult(true);
+      });
+    }
+
+    function updateSticky() {
+      if (!stickyBar || resultArea.hidden) return;
+      var rect = resultArea.getBoundingClientRect();
+      var show = rect.top < 120;
+      stickyBar.hidden = !show;
+      stickyBar.classList.toggle('is-visible', show);
+    }
+
+    window.addEventListener('scroll', updateSticky, { passive: true });
   }
 
   function initJobCarousel() {
@@ -42,7 +111,7 @@
 
     function scrollByCard(dir) {
       var card = track.querySelector('.job-ticket');
-      var step = card ? card.getBoundingClientRect().width + 12 : 300;
+      var step = card ? card.getBoundingClientRect().width + 10 : 280;
       track.scrollBy({ left: dir * step, behavior: 'smooth' });
     }
 
@@ -50,128 +119,9 @@
     if (nextBtn) nextBtn.addEventListener('click', function () { scrollByCard(1); });
   }
 
-  function initCompareTabs() {
-    var tabButtons = document.querySelectorAll('.compare-tab-btn');
-    var panels = document.querySelectorAll('.compare-panel');
-    if (!tabButtons.length || !panels.length) return;
-
-    tabButtons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var target = btn.getAttribute('data-tab');
-        tabButtons.forEach(function (b) {
-          var isActive = b === btn;
-          b.classList.toggle('is-active', isActive);
-          b.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        });
-        panels.forEach(function (panel) {
-          var show = panel.getAttribute('data-panel') === target;
-          panel.classList.toggle('is-active', show);
-          panel.hidden = !show;
-        });
-      });
-    });
-  }
-
-  function initFaqAccordions() {
-    var triggers = document.querySelectorAll('.faq-question');
-    triggers.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var expanded = btn.getAttribute('aria-expanded') === 'true';
-        var answerId = btn.getAttribute('aria-controls');
-        var answer = answerId ? document.getElementById(answerId) : null;
-        btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-        if (answer) {
-          answer.hidden = expanded;
-        }
-      });
-    });
-  }
-
-  function initStickyBar() {
-    var bar = document.getElementById('stickyCtaBar');
-    var hero = document.getElementById('heroSection');
-    if (!bar || !hero) return;
-
-    function updateVisibility() {
-      var rect = hero.getBoundingClientRect();
-      var shouldShow = rect.bottom < 80;
-      bar.classList.toggle('is-visible', shouldShow);
-    }
-
-    window.addEventListener('scroll', updateVisibility, { passive: true });
-    updateVisibility();
-  }
-
-  function initExitModal() {
-    var modal = document.getElementById('exitGuideModal');
-    var closeBtn = document.getElementById('exitModalClose');
-    var backdrop = document.getElementById('exitModalBackdrop');
-    if (!modal) return;
-
-    var shownKey = 'nurse_guide_exit_modal_shown';
-
-    function alreadyShown() {
-      try {
-        return window.sessionStorage.getItem(shownKey) === '1';
-      } catch (e) {
-        return false;
-      }
-    }
-
-    function markShown() {
-      try {
-        window.sessionStorage.setItem(shownKey, '1');
-      } catch (e) {
-        // ignore
-      }
-    }
-
-    function closeModal() {
-      modal.hidden = true;
-      document.body.style.overflow = '';
-    }
-
-    function openModalOnce() {
-      if (alreadyShown()) return;
-      markShown();
-      modal.hidden = false;
-      document.body.style.overflow = 'hidden';
-    }
-
-    if (closeBtn) closeBtn.addEventListener('click', closeModal);
-    if (backdrop) backdrop.addEventListener('click', closeModal);
-
-    document.addEventListener('mouseleave', function (e) {
-      if (e.clientY <= 4 && window.scrollY > 400) {
-        openModalOnce();
-      }
-    });
-
-    var backArmed = false;
-    function armBackOnce() {
-      if (backArmed || alreadyShown() || window.scrollY < 450) return;
-      backArmed = true;
-      try {
-        window.history.pushState({ nurseGuideGuard: true }, '', window.location.href);
-      } catch (e) {
-        // ignore
-      }
-    }
-
-    window.addEventListener('scroll', armBackOnce, { passive: true });
-    window.addEventListener('popstate', function () {
-      if (backArmed && !alreadyShown()) {
-        openModalOnce();
-      }
-    });
-  }
-
   document.addEventListener('DOMContentLoaded', function () {
-    initQuickSurvey();
+    hydrateOfficialLogos();
+    initSurveyFlow();
     initJobCarousel();
-    initCompareTabs();
-    initFaqAccordions();
-    initStickyBar();
-    initExitModal();
   });
 })();
