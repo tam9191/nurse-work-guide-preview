@@ -1,7 +1,7 @@
 /**
- * ナースの職場ノート｜本物の3問ステップアンケートLP（v3）
- * - 3問すべてタップすると自動で結果エリアが開きスムーズスクロール
- * - 選んだ条件が結果見出しにそのまま反映されて自分事化
+ * ひるナース｜プログレッシブ・エンハンスメント対応 3問アンケートLP
+ * - 初期HTML原則：JSオフ環境では結果エリアが最初から全表示される
+ * - JS有効ブラウザでは初期ロード時に結果エリアを折りたたみ、3問回答で自動展開＆スクロール
  * - ASP提携後に officialLogoUrl が設定されれば自動で公式ロゴ画像へ差し替え
  */
 (function () {
@@ -35,6 +35,17 @@
     var stickyBar = document.getElementById('stickyCtaBar');
     if (!buttons.length || !resultArea) return;
 
+    // JS有効な実ブラウザのみ初期折りたたみ（JSオフ・クローラーでは初期HTML全表示を維持）
+    resultArea.classList.add('is-collapsed');
+
+    function updateSticky() {
+      if (!stickyBar || resultArea.classList.contains('is-collapsed')) return;
+      var rect = resultArea.getBoundingClientRect();
+      var show = rect.top < 120;
+      stickyBar.hidden = !show;
+      stickyBar.classList.toggle('is-visible', show);
+    }
+
     function revealResult(shouldScroll) {
       var cond = answers['2'] || '日勤・好条件';
       var work = answers['3'] || '病院以外の職場';
@@ -42,23 +53,22 @@
         resultHeadline.innerHTML =
           '<span class="marker">「' + cond + '」×「' + work + '」</span>を<br>叶えたいあなたにおすすめの探し方';
       }
-      var wasHidden = resultArea.hidden;
-      resultArea.hidden = false;
-      if (wasHidden && shouldScroll) {
+      var wasCollapsed = resultArea.classList.contains('is-collapsed');
+      resultArea.classList.remove('is-collapsed');
+      if (wasCollapsed && shouldScroll) {
         setTimeout(function () {
           resultArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 120);
       }
-      if (stickyBar) {
-        updateSticky();
-      }
+      updateSticky();
     }
 
     function updateProgress() {
       var answeredCount = Object.keys(answers).length;
       var remain = Math.max(0, 3 - answeredCount);
       if (progressEl) {
-        progressEl.textContent = remain === 0 ? '3問回答完了！下に結果が開きました' : 'かんたん3問（あと ' + remain + ' 問）';
+        progressEl.textContent =
+          remain === 0 ? '3問回答完了！下に結果が開きました' : 'かんたん3問（あと ' + remain + ' 問）';
       }
       if (answeredCount === 3) {
         revealResult(true);
@@ -90,14 +100,6 @@
       skipBtn.addEventListener('click', function () {
         revealResult(true);
       });
-    }
-
-    function updateSticky() {
-      if (!stickyBar || resultArea.hidden) return;
-      var rect = resultArea.getBoundingClientRect();
-      var show = rect.top < 120;
-      stickyBar.hidden = !show;
-      stickyBar.classList.toggle('is-visible', show);
     }
 
     window.addEventListener('scroll', updateSticky, { passive: true });

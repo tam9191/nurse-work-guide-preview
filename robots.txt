@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tam9191.github.io/nurse-work-guide-preview/sitemap.xml

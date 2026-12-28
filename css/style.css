@@ -1,4 +1,4 @@
-/* ナースの職場ノート｜20〜30代看護師向け 親しみやすい3問アンケートLP（v3） */
+/* ひるナース｜20〜30代看護師向け 親しみやすい3問アンケートLP（第7章SEO/LLMO対応） */
 :root {
   --bg-page: #fdf6f7;
   --bg-card: #ffffff;
@@ -72,10 +72,25 @@ a {
 }
 
 .site-logo {
-  font-size: 15px;
-  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 16px;
+  font-weight: 900;
   color: var(--pink-dark);
   letter-spacing: 0.03em;
+}
+
+.site-logo-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffe8ef;
+  color: var(--pink-dark);
+  font-size: 14px;
 }
 
 .pr-badge {
@@ -307,9 +322,107 @@ a {
   font-family: inherit;
 }
 
-/* ③ 回答後に開く結果エリア（親しみやすい軽快ストーリー＆ロゴ付き3社） */
-.result-area[hidden] {
+/* ③ 回答後に開く結果エリア（JS有効時のみ初期折りたたみ・JSオフ時は初期HTML全表示） */
+.result-area.is-collapsed {
   display: none;
+}
+
+/* ④ SEO・LLMO用 最下部折りたたみガイド（広告CVRを壊さず初期HTMLに完全出力） */
+.seo-section {
+  padding: 16px 16px 22px;
+  background: #fdf8f9;
+  border-top: 1px solid var(--border-soft);
+}
+
+.seo-accordion {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.seo-accordion:last-child {
+  margin-bottom: 0;
+}
+
+.seo-summary {
+  list-style: none;
+  padding: 13px 14px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-sub);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.seo-summary::-webkit-details-marker {
+  display: none;
+}
+
+.seo-summary::after {
+  content: "＋";
+  color: var(--pink-main);
+  font-size: 16px;
+}
+
+.seo-accordion[open] .seo-summary::after {
+  content: "−";
+}
+
+.seo-body {
+  padding: 4px 14px 14px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-sub);
+  border-top: 1px dashed var(--border-soft);
+}
+
+.seo-body h2 {
+  font-size: 16px;
+  margin: 12px 0 6px;
+  color: var(--text-main);
+}
+
+.seo-body h3 {
+  font-size: 15px;
+  margin: 12px 0 4px;
+  color: var(--text-main);
+}
+
+.seo-ol {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+
+.seo-faq {
+  margin: 8px 0 0;
+}
+
+.seo-faq dt {
+  font-weight: 800;
+  color: var(--text-main);
+  margin-top: 10px;
+}
+
+.seo-faq dd {
+  margin: 4px 0 0;
+}
+
+.guide-link-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.guide-link-list li {
+  margin-bottom: 8px;
+}
+
+.guide-link-list a {
+  text-decoration: underline;
+  font-weight: 700;
 }
 
 .result-banner {

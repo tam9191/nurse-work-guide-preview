@@ -1,10 +1,10 @@
 /**
- * ナースの職場ノート｜ASP送客リンク・公式バナー差替・広告計測タグ設定
- * - ASP提携通過後、url にアフィリエイトリンク、officialLogoUrl にASP提供の公式ロゴ画像を設定できます。
- * - officialLogoUrl が空の場合はブランドカラー準拠の鮮明なロゴプレートを自動表示します。
+ * ひるナース｜ASP送客リンク・公式ロゴ差替・広告計測タグ設定
+ * - 狭小テーマ特化：看護師の「日勤のみ・病院以外」転職
+ * - ASP提携通過後、url にアフィリエイトリンク、officialLogoUrl にASP公式ロゴURLを設定可能
  */
 window.NURSE_GUIDE_CONFIG = {
-  siteName: 'ナースの職場ノート',
+  siteName: 'ひるナース',
   tags: {
     metaPixelId: '',
     googleAdsId: '',
